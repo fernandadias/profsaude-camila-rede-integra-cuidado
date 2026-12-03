@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/*
+  Site da Rede Integra Cuidado, montado sobre a cópia do template Ritmere (pessoal/projetos/ritmere-clone).
+  A estrutura e as medidas são as do template; as cores seguem a logo (ciano #00C8E7, gradiente até #005580).
+
+  Breakpoints do template no Framer: celular < 810, tablet 810 a 1199, desktop >= 1200.
+  Alguns textos (o título de fechamento) só chegam ao tamanho máximo a partir de 1440.
+  Mobile-first: a base é o celular, md: é o tablet, xl: é o desktop, 2xl: é 1440+.
+*/
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 810px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+
+  /* cores: as do template, com o destaque trocado pelo ciano da logo e os escuros puxados para o mesmo azul */
+  --color-paper: #f2f7fa;      /* fundo claro da página */
+  --color-mist: #dde5eb;       /* cartões claros */
+  --color-snow: #f7fafc;       /* texto claro, botão claro */
+  --color-ink: #0b1a24;        /* texto sobre claro, botão escuro */
+  --color-muted: #525d63;      /* texto secundário sobre claro */
+  --color-night: #050f17;      /* fundo das seções escuras */
+  --color-deep: #0d2130;       /* cartões sobre escuro */
+  --color-fog: #9fb1bd;        /* texto secundário sobre escuro */
+  --color-sky: #00c8e7;        /* destaque: o ciano da logo */
+  --color-sky-strong: #49e4ff; /* ponta clara do gradiente da logo */
+  --color-ocean: #005580;      /* ponta escura do gradiente da logo */
+  --color-slate: #1f3b4d;      /* barra escura dos gráficos */
+  --color-lead: #3a5568;       /* azul-chumbo: o símbolo no menu claro */
+  --color-navbar: #0d2130;     /* menu sobre o fundo claro */
+  --color-line-dark: #1d3240;  /* divisória dentro das telas do app */
+  --color-glass: rgb(0 200 231 / 0.12);
+
+  --font-sans: "Inter", "Inter Placeholder", ui-sans-serif, system-ui, sans-serif;
+  /* fontes da logo: Nova Square no nome, Nova Mono no "REDE" */
+  --font-brand: var(--font-nova-square), ui-sans-serif, sans-serif;
+  --font-brand-mono: var(--font-nova-mono), ui-monospace, monospace;
+  /* assinatura do rodapé */
+  --font-kode: var(--font-kode-mono), ui-monospace, monospace;
+
+  --ease-framer: cubic-bezier(0.44, 0, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inter v4, os mesmos arquivos do template (subconjunto latino, que cobre o português) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/inter-700-latin.woff2") format("woff2");
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* alternativas da Inter que o template liga em todos os textos (a de um andar, 3 reto etc.) */
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-sky);
+  color: var(--color-ink);
+}
+
+/* ---------- tipografia (medidas computadas do original) ---------- */
+
+/* título do hero e do fechamento: 44 no celular, 72 no tablet, 100 no desktop */
+@utility t-hero {
+  /* no celular encolhe com a tela para "Cada sinal conta." caber até em 360 */
+  font-size: clamp(36px, 11.2vw, 44px);
+  line-height: 1;
+  letter-spacing: -2px;
+  @media (width >= 810px) {
+    font-size: 72px;
+    letter-spacing: -3px;
+  }
+  @media (width >= 1200px) {
+    font-size: 100px;
+    letter-spacing: -5px;
+  }
+}
+
+/* o fechamento fica em 72 até 1439 e só vai a 100 a partir de 1440 */
+@utility t-closing {
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -2px;
+  @media (width >= 810px) {
+    font-size: 72px;
+    letter-spacing: -3px;
+  }
+  @media (width >= 1440px) {
+    font-size: 100px;
+    letter-spacing: -5px;
+  }
+}
+
+/* palavra de destaque do hero, na Nova Square da logo (no template era a serifa itálica) */
+@utility t-hero-accent {
+  font-family: var(--font-brand);
+  font-size: clamp(38px, 11.7vw, 46px);
+  line-height: 1;
+  letter-spacing: -1px;
+  @media (width >= 810px) {
+    font-size: 74px;
+    letter-spacing: -2px;
+  }
+  @media (width >= 1200px) {
+    font-size: 102px;
+    letter-spacing: -3px;
+  }
+}
+
+/* títulos de seção: 36 / 48 / 64, entrelinha 1.06 */
+@utility t-h2 {
+  font-size: 36px;
+  line-height: 1.06;
+  letter-spacing: -2.4px;
+  text-wrap: balance;
+  @media (width >= 810px) {
+    font-size: 48px;
+    letter-spacing: -3.6px;
+  }
+  @media (width >= 1200px) {
+    font-size: 64px;
+  }
+}
+
+/* corpo: 16/24 no celular, 18/27 a partir do tablet */
+@utility t-body {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.3px;
+  @media (width >= 810px) {
+    font-size: 18px;
+    line-height: 27px;
+  }
+}
+
+@utility t-body-lg {
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: -0.3px;
+}
+
+/* texto de abertura do rodapé: 24/30, 30/37.5 no desktop */
+@utility t-step {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.9px;
+  @media (width >= 1200px) {
+    font-size: 30px;
+    line-height: 37.5px;
+  }
+}
+
+/* título dos passos de "Como funciona": o dobro do t-step (48, e 60 no desktop), para não empatar com o título das telas do app */
+@utility t-step-title {
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  text-wrap: balance;
+  @media (width >= 1200px) {
+    font-size: 60px;
+    letter-spacing: -2.4px;
+  }
+}
+
+@utility t-32 {
+  font-size: 32px;
+  line-height: 35.2px;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+
+@utility t-22 {
+  font-size: 22px;
+  line-height: 26.4px;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+
+@utility t-16 {
+  font-size: 16px;
+  line-height: 22.4px;
+  letter-spacing: -0.1px;
+}
+
+@utility t-14 {
+  font-size: 14px;
+  line-height: 20.3px;
+  letter-spacing: -0.1px;
+}
+
+/* legenda dos cartões e das telas do app: 12/16.8, 500 */
+@utility t-12 {
+  font-size: 12px;
+  line-height: 16.8px;
+  letter-spacing: -0.1px;
+  font-weight: 500;
+}
+
+/* rótulo das pílulas: 12/14.4, 500, espaçamento positivo */
+@utility t-label {
+  font-size: 12px;
+  line-height: 14.4px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+@utility t-button {
+  font-size: 15px;
+  line-height: 15px;
+  letter-spacing: -0.2px;
+  font-weight: 500;
+}
+
+@utility t-brand {
+  font-size: 22px;
+  line-height: 22px;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+
+/* largura útil: margem de 20 no celular, 32 no tablet, 48 no desktop, conteúdo até 1600 */
+@utility wrap {
+  width: 100%;
+  max-width: 1696px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 810px) {
+    padding-inline: 32px;
+  }
+  @media (width >= 1200px) {
+    padding-inline: 48px;
+  }
+}
+
+/* espaçamento vertical padrão das seções: 80 / 96 / 144 */
+@utility sec-y {
+  padding-block: 80px;
+  @media (width >= 810px) {
+    padding-block: 96px;
+  }
+  @media (width >= 1200px) {
+    padding-block: 144px;
+  }
+}
+
+@utility sec-y-128 {
+  padding-block: 80px;
+  @media (width >= 810px) {
+    padding-block: 96px;
+  }
+  @media (width >= 1200px) {
+    padding-block: 128px;
+  }
+}
+
+/* as estrelas do cartão "Wind down" giram devagar, sem parar */
+@keyframes spin-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.2);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1.2);
+  }
+}
+
+.stars-spin {
+  animation: spin-slow 240s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars-spin {
+    animation: none;
+    transform: translate(-50%, -50%) rotate(12deg) scale(1.2);
+  }
+}
+
+/* mão em tudo que se clica: o Tailwind 4 deixa o botão com a seta (os plays dos vídeos, o "+" e o "x" são botões) */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
