@@ -20,6 +20,20 @@ import { Button, Lines } from "./ui";
 */
 const FLIP_EASE = [0.44, 0, 0.2, 1] as const;
 
+/*
+  Brilho ciano que sai de baixo das telas: o cartão é azul-escuro sobre o fundo azul-escuro e a borda
+  sumia. O centro fica na borda de baixo do cartão (opaco), então a luz aparece embaixo e no pé das laterais. No desktop é um só,
+  atrás da pilha das três telas, e não gira junto com elas.
+*/
+function Glow() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-x-[-6%] top-[calc(100%-150px)] -bottom-[110px] -z-10 bg-[radial-gradient(closest-side,rgb(0_200_231/0.5),rgb(0_200_231/0.18)_55%,transparent)] blur-2xl"
+    />
+  );
+}
+
 export function HowItWorks() {
   const [active, setActive] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -81,7 +95,8 @@ export function HowItWorks() {
                     <p className="t-label text-fog">{s.num}</p>
                     <p className="t-step-title text-snow">{s.title}</p>
                     <p className="t-body text-fog md:max-w-[340px]">{s.body}</p>
-                    <div className="w-full pt-6 md:hidden">
+                    <div className="relative isolate w-full pt-6 md:hidden">
+                      <Glow />
                       <Phone />
                     </div>
                   </Reveal>
@@ -96,7 +111,8 @@ export function HowItWorks() {
             </div>
           </div>
 
-          <div className="sticky top-[max(96px,calc(50vh-262px))] hidden h-[525px] w-[400px] shrink-0 md:block">
+          <div className="sticky top-[max(96px,calc(50vh-262px))] isolate hidden h-[525px] w-[400px] shrink-0 md:block">
+            <Glow />
             <div aria-hidden className="absolute -left-5 top-1/2 flex w-1.5 -translate-y-1/2 flex-col gap-2.5">
               {how.steps.map((s, i) => (
                 <motion.span

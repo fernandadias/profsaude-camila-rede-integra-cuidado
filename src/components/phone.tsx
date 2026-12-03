@@ -10,7 +10,7 @@ import { Lines } from "./ui";
 
 function Shell({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`flex w-full flex-col gap-4 overflow-hidden rounded-[28px] bg-night p-6 ${className}`}>
+    <div className={`flex w-full flex-col gap-4 overflow-hidden rounded-[28px] bg-night p-6 ring-1 ring-[rgb(73_228_255/0.16)] ${className}`}>
       <div className="flex items-center gap-4">
         <p className="t-16 flex flex-1 items-center gap-2 text-snow">
           {/* eslint-disable-next-line @next/next/no-img-element */}
